@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kenan Chef Gümüşlük menü</title>
+<meta name="description" content="Kenan Chef Gümüşlük menüsü: döner, burger, mantı, çorba ve içecekler, fotoğraf ve fiyatlarıyla.">
+<meta name="theme-color" content="#ff8a14">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Kenan Chef Gümüşlük menü">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#15110e;--card:#231c17;--ink:#fff6ec;--soft:#cdbfb1;--or:#ff8a14;--line:#3b3029}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.05}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1160px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{position:relative;min-height:min(56vh,460px);display:flex;align-items:flex-end;background:#2a1a10 url(23386250.jpg) 0 42%/cover;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#15110e40 0,#15110e59 42%,#15110ee0 72%,#15110e 100%)}
+header .w{margin:0 auto;width:100%;display:flex;align-items:center;gap:16px;padding-bottom:22px}
+header img{height:auto;width:clamp(96px,26vw,150px);flex:none;border-radius:50%;box-shadow:0 6px 24px #0009}
+h1{font-size:clamp(32px,9vw,52px)}header p{margin-top:8px;font-size:17px;color:#ffe6cc}
+</style>
+<header><div class="w"><img src="logo.png" alt="Kenan Chef Gümüşlük logosu" width="150" height="150"><div><h1>Kenan Chef</h1><p>Gerçek şef, gerçek lezzet</p></div></div></header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--or)}
+nav div{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px;max-width:1160px;margin:auto}
+nav a{flex:none;color:#1b120a;text-decoration:none;font-weight:600;padding:0 14px;line-height:52px;position:relative}
+nav a[aria-current=true]::after{content:"";position:absolute;left:14px;right:14px;bottom:8px;height:3px;background:#1b120a;border-radius:3px}
+nav a:focus-visible{outline-color:#1b120a;outline-offset:-6px}
+</style>
+<nav aria-label="Kategoriler"><div id="nav"></div></nav>
+
+<style>
+section{padding-top:34px}h2{font-size:32px;margin-bottom:16px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,158px),1fr));gap:12px}
+.i{display:flex;flex-direction:column;text-align:left;background:var(--card);border-radius:14px;overflow:hidden;padding:0;width:100%}
+.i img{width:100%;aspect-ratio:1;height:auto;object-fit:cover;display:block;background:#3a2a1e}
+.i span{padding:10px 12px 12px;display:flex;flex-direction:column;flex:1;gap:2px}
+.i b{font-weight:600;line-height:1.25}.i small{font-size:14px;color:var(--soft)}
+.i strong{margin-top:auto;padding-top:6px;font-size:20px;font-weight:700;color:var(--or)}
+@media(min-width:760px){.g{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}h2{font-size:40px}.i b{font-size:18px}}
+footer{margin-top:44px;background:var(--or);color:#1b120a;padding:26px 0 34px}
+footer h2{margin-bottom:8px;font-size:28px}footer p{max-width:60ch;font-weight:500}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(440px,calc(100vw - 24px));max-height:92vh;border-radius:18px;overflow:auto}
+dialog::backdrop{background:#000b}
+dialog img{width:100%;aspect-ratio:1;max-height:52vh;object-fit:cover;display:block}
+dialog .t{padding:18px 18px 20px}dialog h3{font:400 26px/1.1 "Yeseva One",Georgia,serif}
+dialog .p{font-size:26px;font-weight:700;color:var(--or);margin:6px 0 10px}dialog .n{color:var(--soft);margin-top:10px}
+dialog button{margin-top:18px;width:100%;min-height:48px;background:var(--or);color:#1b120a;font-weight:700;border-radius:12px}
+</style>
+<main class="w" id="m"></main>
+<footer><div class="w"><h2>Afiyet olsun</h2><p>Alerjiniz varsa veya bir malzemeyi istemiyorsanız lütfen siparişten önce bize söyleyin.</p></div></footer>
+<dialog id="d" aria-labelledby="dn"><img id="di" alt=""><div class="t"><h3 id="dn"></h3><p class="p" id="dp"></p><p id="dt"></p><p class="n" id="dm"></p><button id="dx" type="button">Kapat</button></div></dialog>
+
+<script>{
+// Fiyat değiştirmek için: [görsel no, ad, porsiyon, fiyat, açıklama, içindekiler]
+const T="tavuk döner, kıvırcık, domates, soğan, maydanoz, ketçap, mayonez",E="dana et döner, kıvırcık, domates, soğan, maydanoz, ketçap, mayonez";
+const M=[
+["tavuk-doner","Tavuk döner",[
+ [23386242,"Tavuk döner ekmek","Yarım, 130 g",350,"Ekmek arasında, taze sebzelerle.",T],
+ [23386243,"Tavuk döner ekmek","Üç çeyrek, 160 g",470,"Ekmek arasında, taze sebzelerle.",T],
+ [23386245,"Tavuk döner ekmek","Tam ekmek, 200 g",500,"Ekmek arasında, taze sebzelerle.",T],
+ [23386244,"Tavuk döner zurna","200 g",500,"Lavaşa sarılı, taze sebzelerle.",T],
+ [23386246,"Tavuk döner porsiyon","200 g",550,"Patates kızartması, közlenmiş biber ve lavaşla servis edilir.","tavuk döner, patates kızartması, kıvırcık, domates, soğan, maydanoz, közlenmiş biber, lavaş, ketçap, mayonez"]]],
+["et-doner","Et döner",[
+ [23386247,"Et döner ekmek","Yarım, 100 g",450,"%100 dana etinden, ekmek arasında.",E],
+ [23386248,"Et döner ekmek","Üç çeyrek, 150 g",600,"%100 dana etinden, ekmek arasında.",E],
+ [23553666,"Et döner dürüm","100 g",450,"%100 dana etinden, lavaşa sarılı.","dana et döner, lavaş, kıvırcık, domates, soğan, turşu, ketçap, mayonez"],
+ [23386250,"Et döner porsiyon","200 g",800,"%100 dana etinden. Patates kızartması, közlenmiş biber ve lavaşla servis edilir.","dana et döner, patates kızartması, kıvırcık, domates, soğan, turşu, közlenmiş biber, lavaş, ketçap, mayonez"]]],
+["burger","Burgerler",[
+ [23386255,"Chef burger","Patates kızartmasıyla",650,"Dana köfte, eritilmiş cheddar, dana füme kaburga ve karamelize soğanla imza burgerimiz.","dana köfte, cheddar peyniri, dana füme kaburga (20 g), karamelize soğan, kıvırcık, domates, ketçap, mayonez, burger sos, Kenan Chef sos"],
+ [23386256,"Crispy chicken burger","Patates kızartmasıyla",550,"Çıtır tavuk, eritilmiş cheddar, coleslaw ve ballı hardal sos.","hamburger ekmeği, çıtır tavuk, cheddar peyniri, coleslaw, ballı hardal sos, kıvırcık, domates, soğan, ketçap, mayonez"]]],
+["manti-corba","Mantı ve çorbalar",[
+ [23709640,"Mantı","200 g",690,"El yapımı, %100 dana kıymalı. Yoğurt ve tereyağında kavrulmuş pul biberle.","dana kıymalı mantı, yoğurt, tereyağı, pul biber, toz kırmızı biber, nane"],
+ [23386260,"Süzme mercimek çorbası","",290,"Kemik suyuyla hazırlanır. Ekmek, limon ve taze yeşillikle servis edilir.","mercimek çorbası (kemik suyuyla), ekmek, limon, roka, maydanoz, turşu"],
+ [23386259,"Kelle paça çorbası","",450,"Bol etli, geleneksel usulle. Ekmek, limon ve taze yeşillikle servis edilir.","kelle paça eti, ekmek, limon, roka, maydanoz, turşu"]]],
+["atistirmalik","Atıştırmalıklar",[
+ [23386251,"Çıtır tavuk patates kutusu","300 g tavuk, 100 g patates",590,"Dışı çıtır, içi yumuşacık tavuk parçaları.","çıtır tavuk, patates kızartması, ketçap, mayonez"],
+ [23386253,"Soğan halkası ve patates","",500,"Çıtır soğan halkası ve patates kızartması.","soğan halkası, patates kızartması, ketçap, mayonez"],
+ [23386254,"Patates kızartması","300 g",280,"Altın sarısı, dışı çıtır.","patates, tuz"],
+ [23386252,"Cheddar soslu patates","",230,"Yoğun kıvamlı cheddar sosuyla.","patates kızartması, cheddar peynir sosu"]]],
+["icecek","İçecekler",[
+ [23386261,"Coca-Cola","33 cl",100],[23386262,"Coca-Cola Zero Sugar","33 cl",100],[23386263,"Fanta","33 cl",100],[23386264,"Sprite","33 cl",100],
+ [23386265,"Fuse Tea şeftali","33 cl",100],[23386266,"Fuse Tea mango","33 cl",100],[23386271,"Coca-Cola","1 L",170],[23386275,"Coca-Cola","1,5 L",200],
+ [23386268,"Eker ayran","27 cl",80],[23386267,"Acılı şalgam","30 cl",100],[23675845,"Acısız şalgam","30 cl",100],[23386270,"Sade soda","20 cl",50],[23386269,"Su","50 cl",40]]]];
+const $=i=>document.getElementById(i),L=M.flatMap(c=>c[2]);let n=0;
+$("nav").innerHTML=M.map(c=>`<a href="#${c[0]}">${c[1]}</a>`).join("");
+$("m").innerHTML=M.map(c=>`<section id="${c[0]}"><h2>${c[1]}</h2><div class="g">${c[2].map(p=>`<button class="i" type="button" data-n="${n++}"><img src="${p[0]}.jpg" alt="" width="720" height="720" loading="lazy"><span><b>${p[1]}</b>${p[2]?`<small>${p[2]}</small>`:""}<strong>${p[3]} TL</strong></span></button>`).join("")}</div></section>`).join("");
+$("m").addEventListener("click",e=>{const b=e.target.closest(".i");if(!b)return;const p=L[b.dataset.n];
+ $("di").src=`${p[0]}.jpg`;$("dn").textContent=p[1]+(p[2]?`, ${p[2][0].toLocaleLowerCase("tr")+p[2].slice(1)}`:"");$("dp").textContent=p[3]+" TL";
+ $("dt").textContent=p[4]||"";$("dm").textContent=p[5]?"İçindekiler: "+p[5]:"";$("d").showModal();$("d").scrollTop=0});
+$("dx").addEventListener("click",()=>$("d").close());
+$("d").addEventListener("click",e=>{if(e.target===$("d"))$("d").close()});
+const A=[...document.querySelectorAll("nav a")],S=[...document.querySelectorAll("section")];let cur=-1;
+const mark=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<130)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=S.length-1;
+ if(k!==cur){cur=k;A.forEach((a,i)=>a.setAttribute("aria-current",i===k));const b=$("nav");b.scrollTo({left:A[k].offsetLeft-b.clientWidth/2+A[k].offsetWidth/2,behavior:"smooth"})}};
+addEventListener("scroll",mark,{passive:true});mark();
+}</script>
+</body></html>
